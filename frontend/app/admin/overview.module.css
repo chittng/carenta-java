@@ -1,0 +1,193 @@
+.grid,
+.stats {
+  display: grid;
+  gap: 18px;
+}
+.grid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr);
+}
+.stats,
+.panel:last-child {
+  grid-column: 1/-1;
+}
+.stats {
+  grid-template-columns: repeat(3, 1fr) 1.45fr;
+}
+.panel,
+.stats a {
+  border: 1px solid var(--line);
+  padding: 22px;
+  background: white;
+  border-radius: 16px;
+  min-width: 0;
+}
+.panel h2 {
+  font-size: 1.2em;
+}
+.stats a:hover {
+  border-color: var(--accent);
+}
+.stats span,
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary);
+}
+.stats span svg,
+.links svg {
+  color: var(--accent);
+}
+.stats strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(18px, 2.2cqw, 28px);
+}
+.stats a:last-child {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.stats a:last-child:hover {
+  background: var(--accent-strong);
+}
+.stats a:last-child :is(span, svg) {
+  color: white;
+}
+.panel p {
+  margin-top: 7px;
+}
+.amount {
+  color: var(--accent-strong);
+  font-size: 1.15em;
+}
+.chart {
+  height: 155px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 38px 0 30px;
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+}
+.chart > button {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.chart span {
+  background: #8db6ff;
+  border-radius: 6px 6px 0 0;
+  width: 54%;
+  max-width: 44px;
+}
+.chart > button:last-child span,
+.chart > button:is(:hover, :focus) span {
+  background: var(--accent);
+}
+.chart > button:hover::before,
+.chart:not(:hover) > button:focus::before {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.chart > button:nth-child(-n + 2)::before {
+  left: 0;
+}
+.chart > button:nth-last-child(-n + 2)::before {
+  right: 0;
+}
+.chart small {
+  position: absolute;
+  top: calc(100% + 9px);
+  font-size: 0.82em;
+}
+.links,
+.panel:last-child > :first-child {
+  margin: 0 0 12px;
+}
+.links {
+  margin-top: 14px;
+}
+.links a {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.links strong {
+  margin-left: auto;
+  color: var(--ink);
+}
+.links a:hover {
+  color: var(--accent);
+}
+.order {
+  display: grid;
+  grid-template-columns: 1.25fr 1.2fr 1fr 0.8fr;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.order:last-child {
+  padding-bottom: 0;
+}
+.order small {
+  display: block;
+  margin-top: 4px;
+}
+.order > span:last-child {
+  justify-self: end;
+}
+.period {
+  color: var(--secondary);
+}
+@container (max-width:870px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid,
+  .stats {
+    gap: 12px;
+  }
+  .panel,
+  .stats a {
+    padding: 16px;
+  }
+  .order {
+    grid-template-columns: 1fr auto auto;
+  }
+  .period {
+    display: none;
+  }
+}
+@container (max-width:560px) {
+  .stats span {
+    gap: 6px;
+    font-size: 0.92em;
+  }
+  .stats strong {
+    font-size: clamp(14px, 4.1cqw, 19px);
+  }
+  .stats a {
+    padding: 13px 10px;
+  }
+  .order {
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+  }
+  .order > div {
+    grid-row: span 2;
+  }
+  .order b {
+    justify-self: end;
+  }
+  .chart small {
+    font-size: 10px;
+  }
+}

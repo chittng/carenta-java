@@ -1,0 +1,825 @@
+/* Shared feedback and motion */
+:root {
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce: cubic-bezier(0.3, 1.52, 0.55, 1);
+}
+body {
+  overflow-x: clip;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    translate: var(--from, -20px) 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.82;
+  }
+}
+@keyframes beat {
+  0% {
+    scale: 0.75;
+  }
+  48% {
+    scale: 1.22;
+  }
+  72% {
+    scale: 0.95;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulse {
+  from {
+    scale: 0.7;
+    opacity: 0.32;
+  }
+  to {
+    scale: 1.85;
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -180% center;
+  }
+}
+@keyframes shake {
+  25%,
+  65% {
+    translate: -5px 0;
+  }
+  45%,
+  85% {
+    translate: 5px 0;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+:where(a, button, .upload, .card, .avatar) {
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    box-shadow 0.25s,
+    scale 0.24s var(--bounce),
+    translate 0.25s var(--out);
+}
+:where(button:enabled, a, .upload):active:not(
+    .topbar *,
+    .choice-trigger,
+    .open-card,
+    .preview-shot,
+    .order,
+    .hero-art
+  ) {
+  scale: 0.95;
+}
+:where(.primary, .soft):hover svg:last-child.lucide-arrow-right {
+  translate: 3px;
+}
+:where(.primary, .soft) svg,
+.more svg {
+  transition:
+    translate 0.2s,
+    transform 0.24s var(--out);
+}
+.popover {
+  transform-origin: right top;
+}
+.avatar,
+.mini,
+.status,
+.empty > svg {
+  animation: pop 0.36s var(--bounce);
+}
+.account-menu button:hover .avatar {
+  background: #c9ddff;
+}
+.heading > .row,
+.empty,
+.success,
+.receipt,
+.review-form,
+.comment {
+  animation: rise 0.4s var(--out) backwards;
+}
+.error {
+  animation: shake 0.33s;
+}
+.success {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.tick {
+  color: inherit;
+}
+.tick circle,
+.tick path,
+.checkmark path,
+.map-route {
+  stroke-dasharray: 1;
+  animation: draw 0.38s var(--out) backwards;
+}
+.tick path {
+  animation-delay: 0.19s;
+}
+.count,
+number-flow-react {
+  font-variant-numeric: tabular-nums;
+}
+number-flow-react {
+  --number-flow-char-height: 1em;
+  --number-flow-mask-height: 0.15em;
+}
+[data-tip] {
+  position: relative;
+}
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  pointer-events: none;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% -3px;
+  white-space: nowrap;
+  color: white;
+  background: var(--ink);
+  font-size: 0.85rem;
+  padding: 0.52em 0.8em;
+  border-radius: 8px;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    translate 0.18s;
+}
+[data-tip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0.42s;
+}
+.tools > :last-child[data-tip]::after {
+  left: auto;
+  right: 0;
+  translate: 0 0;
+}
+.loading {
+  animation: fade 0.28s 0.08s backwards;
+}
+.loading > div:first-child,
+.loading i {
+  display: block;
+  background: linear-gradient(100deg, #c3d5ee55 25%, #fff9 45%, #c3d5ee55 65%) 120% center/260% 100%;
+  border-radius: 10px;
+  animation: shimmer 1.4s linear infinite;
+}
+.loading > div:first-child {
+  height: 3.5rem;
+  width: 34%;
+  margin: 3.7rem 0 2rem;
+}
+.loading .panel {
+  padding: 1.25rem;
+}
+.loading i {
+  height: 1.5rem;
+  width: 46%;
+}
+.loading i:nth-child(2) {
+  height: 9rem;
+  width: 100%;
+  margin: 1.3rem 0;
+}
+.loading i:last-child {
+  width: 67%;
+}
+.sheet-handle {
+  display: none;
+}
+dialog[open]::backdrop {
+  animation: fade 0.25s both;
+}
+dialog[data-closing]::backdrop {
+  animation: fade 0.18s reverse both;
+}
+@media (max-width: 620px) {
+  dialog {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-handle {
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    margin: -14px 0 -13px;
+    height: 28px;
+    cursor: grab;
+  }
+  .sheet-handle::before {
+    content: "";
+    height: 4px;
+    width: 44px;
+    border-radius: 8px;
+    background: var(--border);
+  }
+}
+
+/* Navigation */
+:where(.topbar) nav a,
+.segments button {
+  isolation: isolate;
+  position: relative;
+}
+:where(.topbar) nav a {
+  animation: fade 0.34s calc(35ms * var(--i)) var(--out) backwards;
+}
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  z-index: -1;
+}
+@media (min-width: 801px) {
+  :where(.topbar) nav a,
+  :where(.topbar) nav a.active {
+    gap: 0;
+    width: auto;
+    min-width: var(--top);
+    white-space: nowrap;
+    padding-inline: calc((var(--top) - 18px) / 2);
+  }
+  :where(.topbar) nav a span {
+    display: block;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-width 0.32s var(--out),
+      opacity 0.18s,
+      margin 0.28s var(--out);
+  }
+  :where(.topbar) nav a.active span {
+    max-width: 10em;
+    opacity: 1;
+    margin-left: 0.6em;
+  }
+}
+@media (max-width: 800px) {
+  :where(.topbar) nav a[data-tip]::after {
+    display: none;
+  }
+}
+
+/* Fleet */
+.stat {
+  animation: rise 0.44s calc(0.1s + var(--i) * 55ms) var(--out) backwards;
+}
+.rail > .filters {
+  animation: slide 0.48s 0.14s var(--out) backwards;
+}
+.catalog,
+.cards,
+.orders,
+.my-cars {
+  position: relative;
+}
+.card {
+  animation: rise 0.39s calc(140ms + var(--i) * 42ms) var(--out) backwards;
+  transition:
+    rotate 0.32s var(--out),
+    translate 0.28s var(--out),
+    scale 0.22s var(--out),
+    box-shadow 0.28s,
+    background-color 0.2s;
+}
+.card > .photo {
+  --from: 23px;
+  animation: slide 0.46s calc(185ms + var(--i) * 42ms) var(--out) backwards;
+}
+.card .photo img {
+  transition:
+    scale 0.42s var(--out),
+    translate 0.42s var(--out),
+    filter 0.28s;
+}
+.card .price b {
+  transition: font-weight 0.25s;
+}
+.card:has(.open-card:active) {
+  scale: 0.975;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    box-shadow: 0 12px 24px -12px #17376640;
+    z-index: 1;
+  }
+  .cards {
+    perspective: 1200px;
+  }
+  .wide .card:hover {
+    translate: 0 -5px;
+    rotate: y var(--ry, 0deg);
+  }
+  .card:hover .photo img {
+    scale: 1.06;
+    translate: -2% 0;
+    filter: drop-shadow(0 6px 4px #17376620);
+  }
+  .card:hover .photo {
+    rotate: x var(--rx, 0deg);
+  }
+  .card:hover .price b {
+    font-weight: 850;
+  }
+}
+.like {
+  position: relative;
+}
+.like[aria-pressed="true"] svg,
+.stars [aria-pressed="true"] svg {
+  animation: beat 0.46s var(--out);
+}
+.burst,
+.burst i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.burst i:after {
+  content: "";
+  height: 4px;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: burst 0.48s var(--out) both;
+}
+@keyframes burst {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 -21px;
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+.filters input:checked:before {
+  display: none;
+}
+.checks label {
+  position: relative;
+  border-radius: 4px;
+}
+.checkmark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.13em;
+  height: 1.13em;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  fill: none;
+}
+.checks input:not(:checked) + .checkmark {
+  display: none;
+}
+.checks input {
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+input[type="range"]::-webkit-slider-thumb {
+  transition: scale 0.2s var(--bounce);
+}
+input[type="range"]:is(:active, :focus-visible)::-webkit-slider-thumb {
+  scale: 1.3;
+}
+input[type="range"]:is(:active, :focus-visible)::-moz-range-thumb {
+  scale: 1.3;
+}
+.flying-car {
+  pointer-events: none;
+  position: fixed;
+  z-index: 10;
+  mix-blend-mode: multiply;
+}
+.preview-shot,
+.spec-swap {
+  display: grid;
+}
+.preview-photo,
+.spec-swap > div {
+  grid-area: 1/1;
+  min-height: 0;
+  min-width: 0;
+}
+.preview-top .popover {
+  animation: pop 0.24s var(--bounce);
+}
+.summary > div {
+  animation: slide 0.33s var(--out);
+}
+.preview > .summary,
+.preview > .area,
+.preview > .spec-swap,
+.preview > .pair {
+  animation: rise 0.39s 0.1s var(--out) backwards;
+}
+.preview > .area {
+  animation-delay: 0.16s;
+}
+.preview > .spec-swap {
+  animation-delay: 0.22s;
+}
+.preview > .pair {
+  animation-delay: 0.27s;
+}
+.map {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.map-art {
+  position: absolute;
+  inset: 0;
+  background: url(/images/area.svg) center/cover;
+  z-index: -1;
+  transition: scale 0.5s var(--out);
+  animation: map-in 0.65s var(--out);
+}
+@keyframes map-in {
+  from {
+    scale: 1.14;
+    translate: -4px 0;
+  }
+}
+.area:hover .map-art {
+  scale: 1.07;
+}
+.map-art .map-route {
+  stroke-width: 2.6;
+  animation: draw 1.48s 0.29s ease-in-out backwards;
+}
+.map-car {
+  offset-distance: 100%;
+  offset-anchor: 0px 0px;
+  animation: drive 1.48s 0.29s ease-in-out backwards;
+}
+@keyframes drive {
+  from {
+    offset-distance: 0%;
+  }
+}
+.map-pulse {
+  transform-origin: 365px 97px;
+  animation: pulse 1.7s 1.6s infinite;
+  opacity: 0;
+}
+
+/* Detail and booking */
+.hero-art,
+.gallery-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr)/minmax(0, 1fr);
+  place-items: stretch;
+}
+.hero-art {
+  cursor: zoom-in;
+}
+.gallery-frame {
+  grid-area: 1/1;
+  min-width: 0;
+  min-height: 0;
+}
+.thumbs button {
+  transition:
+    scale 0.22s,
+    border-color 0.25s;
+}
+.thumbs button:hover {
+  scale: 1.06;
+}
+dialog.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+}
+.lightbox .modal-in {
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.lightbox .sheet-handle {
+  display: none;
+}
+.gallery-stage {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  animation: zoom 0.38s var(--out);
+}
+.gallery-stage img {
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain !important;
+}
+.gallery-stage .photo:not(.custom) {
+  width: 82%;
+  height: 80%;
+  margin: auto;
+  align-self: center;
+  --size: 1.14;
+}
+@keyframes zoom {
+  from {
+    scale: 0.86;
+    opacity: 0;
+  }
+}
+.detail .specs > div {
+  animation: rise 0.38s calc(0.13s + var(--i) * 42ms) var(--out) backwards;
+}
+.booking-side {
+  --from: 35px;
+  animation: slide 0.48s 0.09s var(--out) backwards;
+}
+.score-star,
+.detail .rating svg {
+  animation: beat 0.48s var(--out);
+}
+.rental-note {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+.send {
+  position: relative;
+  overflow: hidden;
+}
+.send:disabled {
+  opacity: 0.86;
+}
+.spinner {
+  animation: spin 0.85s linear infinite;
+}
+.sending-car {
+  position: absolute;
+  left: 0;
+  animation: send 1.15s linear infinite;
+}
+@keyframes send {
+  from {
+    left: -7%;
+  }
+  to {
+    left: 105%;
+  }
+}
+
+/* Orders */
+.order {
+  animation: rise 0.34s calc(var(--i) * 34ms) var(--out) backwards;
+}
+.order:hover > svg {
+  translate: 3px;
+}
+.timeline {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  flex: 1;
+  align-content: start;
+  gap: 6px;
+  color: var(--muted);
+  text-align: center;
+  font-size: clamp(10px, 2.8vw, 12px);
+}
+.timeline li.reached {
+  color: #245b3d;
+  font-weight: 650;
+}
+.timeline i {
+  border-radius: 50%;
+  height: 23px;
+  width: 23px;
+  display: grid;
+  place-content: center;
+  background: var(--line);
+  z-index: 1;
+}
+.timeline .reached i {
+  color: white;
+  background: #30714c;
+  animation: pop 0.32s calc(0.07s * var(--i)) var(--bounce) backwards;
+}
+.timeline .stopped i,
+.timeline.stopped li:last-child i {
+  background: #995236;
+  font-style: normal;
+}
+.timeline .live:after {
+  content: "";
+  position: absolute;
+  justify-self: center;
+  inset-block-start: 0;
+  width: 23px;
+  height: 23px;
+  background: #30714c;
+  border-radius: 50%;
+  animation: pulse 1.65s ease-out infinite;
+}
+.timeline li + li:before,
+.timeline li + li:after {
+  content: "";
+  position: absolute;
+  right: 50%;
+  top: 11px;
+  height: 2px;
+  background: var(--line);
+  width: 100%;
+  transform-origin: left;
+}
+.timeline li.reached + li.reached:after {
+  background: #30714c;
+  animation: line 0.38s calc(0.06s * var(--i)) var(--out) backwards;
+}
+@keyframes line {
+  from {
+    scale: 0 1;
+  }
+}
+.payment {
+  position: relative;
+}
+.payment .tick {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.payment canvas {
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  height: 230px;
+  bottom: -20px;
+  left: 0;
+}
+.transaction {
+  animation: rise 0.4s 0.13s var(--out) backwards;
+}
+.stars button {
+  animation: pop 0.28s calc(0.06s * var(--i)) var(--bounce) backwards;
+}
+.stars svg {
+  transition:
+    fill 0.16s,
+    scale 0.18s var(--bounce);
+}
+.stars button:hover svg {
+  scale: 1.2;
+}
+
+/* Car management, profile and authentication */
+.my-cars article {
+  animation: zoom 0.39s calc(min(6, var(--i)) * 46ms) var(--out) backwards;
+  transition: background-color 0.36s;
+}
+.my-cars article[data-listed="false"] {
+  background-color: var(--soft);
+}
+.my-cars article .vehicle-art {
+  transition:
+    filter 0.45s,
+    opacity 0.4s;
+}
+.my-cars article[data-listed="false"] .vehicle-art {
+  filter: grayscale(1);
+  opacity: 0.57;
+}
+.editor .modified {
+  border-color: #b79c6d;
+  background-color: #fffcf5;
+}
+.editor[data-saved="true"] .modified {
+  background-color: #e1f2e7;
+  border-color: #609272;
+}
+progress {
+  width: 100%;
+  height: 6px;
+  accent-color: #226441;
+}
+.status:has(.tick):before {
+  display: none;
+}
+.status .tick {
+  width: 1.35em;
+  height: 1.35em;
+}
+.auth-page [data-step] {
+  --from: 30px;
+  animation: slide 0.43s var(--out);
+}
+.auth-page [data-step="login"] {
+  --from: -30px;
+  animation-name: back-in;
+}
+@keyframes back-in {
+  from {
+    opacity: 0;
+    translate: -30px 0;
+  }
+}
+.auth-page [data-invalid="true"] .secret {
+  animation: shake 0.35s;
+}
+.auth-photo img {
+  animation: coast 16s ease-in-out alternate infinite;
+}
+@keyframes coast {
+  to {
+    scale: 1.08;
+  }
+}
+:where(label) {
+  transition:
+    color 0.2s,
+    translate 0.2s;
+}
+label:focus-within:not(.checks label, .upload) {
+  color: var(--accent-strong);
+  translate: 0 -1px;
+}
+:where(input:not([type="checkbox"], [type="range"]), textarea, select) {
+  transition:
+    border-color 0.2s,
+    background-color 0.25s,
+    box-shadow 0.24s;
+}
+:where(label) :is(input:not([type="checkbox"], [type="range"]), textarea, select):focus-visible {
+  color: var(--ink);
+  border-color: var(--accent);
+  outline-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .burst,
+  .sending-car {
+    display: none;
+  }
+  :is(.card, .primary, .soft, .round, a, button, .avatar, .map-art, .stars svg):is(
+    :hover,
+    :active
+  ) {
+    scale: none;
+    translate: none;
+  }
+}

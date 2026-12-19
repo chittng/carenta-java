@@ -1,0 +1,15 @@
+info:
+  name: Lọc xe theo hãng và giá
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/cars?brand=Toyota&maxPrice=800000"
+  params:
+    - name: brand
+      value: Toyota
+      type: query
+    - name: maxPrice
+      value: "800000"
+      type: query

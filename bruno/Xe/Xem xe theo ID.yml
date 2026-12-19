@@ -1,0 +1,8 @@
+info:
+  name: Xem xe theo ID
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/cars/{{carId}}"

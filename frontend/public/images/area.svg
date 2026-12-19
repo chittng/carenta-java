@@ -1,0 +1,17 @@
+<svg width="440" height="240" viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <pattern id="blocks" width="102" height="63" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)">
+ <rect width="102" height="63" fill="#eaeae6"/>
+ <path d="M5 8H50V58H5ZM57 8H96V38H57Z" fill="#e5e6e1"/>
+ <path d="M6 10H40V22H6ZM7 25H20V44H7ZM23 25H47V46H23ZM60 10H84V33H60Z" fill="#e0e1de"/>
+ <path d="M0 0H102V63H0ZM53 0V63M53 41H102M24 0V8" stroke="#fff" stroke-width="2" fill="none"/>
+ </pattern>
+ </defs>
+ <rect width="440" height="240" fill="url(#blocks)"/>
+ <path d="M130 25l61 -6 5 38-62 5zM294 180l54-6 3 29-52 3zM10 109l42 -3 1 20-42 6z" fill="#d6e3d6"/>
+ <path d="M2 95L115 86L202 82L452 59M18 -8L38 246M-4 186L175 169L363 139L444 134M180 -5L210 243M330 -5L353 240M91 -7L96 45L111 134L121 235M275 -5L278 55L257 127L266 251" fill="none" stroke="#fff" stroke-width="4"/>
+ <path d="M421 -20C371 55 468 133 381 177S307 200 291 270" fill="none" stroke="#cfdee2" stroke-width="16"/>
+ <path d="M0 175L437 1M288 251L436 86M-3 53L179 39" stroke="#fff" stroke-width="5"/>
+ <g font-family="sans-serif" fill="#8b8e8c" font-size="8" letter-spacing=".2"><text x="226" y="61" transform="rotate(-5 226 61)">Đường số 2</text><text x="123" y="69" transform="rotate(-5 123 69)">Công viên</text><text x="305" y="155" transform="rotate(-7 305 155)">Đường số 5</text><text x="57" y="82" transform="rotate(84 57 82)">Đường số 1</text><text x="217" y="90" transform="rotate(84 217 90)">Đường số 3</text></g>
+ <path d="M81 108L98 114L82 124L85 116Z" stroke="#fff" fill="#101110"/>
+</svg>

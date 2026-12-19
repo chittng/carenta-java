@@ -1,0 +1,16 @@
+info:
+  name: Đăng ký người thuê
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Lan",
+        "email": "{{renterEmail}}",
+        "password": "{{demoPassword}}"
+      }

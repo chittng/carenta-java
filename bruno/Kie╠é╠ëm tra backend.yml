@@ -1,0 +1,8 @@
+info:
+  name: Kiểm tra backend
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/cars"

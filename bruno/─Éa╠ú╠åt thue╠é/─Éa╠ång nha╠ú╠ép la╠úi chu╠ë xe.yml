@@ -1,0 +1,15 @@
+info:
+  name: Đăng nhập lại chủ xe
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{demoEmail}}",
+        "password": "{{demoPassword}}"
+      }

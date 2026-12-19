@@ -1,0 +1,208 @@
+.hero {
+  --edge: 16px;
+  --bottom: 24px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  background: #171717;
+  color: white;
+  font:
+    500 14px/20px "Plus Jakarta Sans Variable",
+    sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.hero :focus-visible {
+  outline-color: currentColor;
+}
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  padding: 0 12px 1px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.header > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.header > div > a:not(:global(.logo), .account) {
+  padding: 8px 6px;
+  border-radius: 6px;
+}
+.account {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.header a:not(:global(.logo)):hover,
+.account:hover {
+  background: #ffffff26;
+}
+.menu {
+  inset: 58px var(--edge) auto auto;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  padding: 6px;
+  width: min(256px, 90vw);
+  box-shadow: 0 8px 30px #0003;
+}
+.menu > * {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+}
+.menu :is(a, button):hover {
+  background: #f2f2f2;
+}
+.copy {
+  width: 100%;
+  padding: 96px var(--edge) calc(var(--bottom) + 64px);
+  pointer-events: none;
+}
+.copy h1 {
+  max-width: 576px;
+  text-wrap: balance;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.copy p {
+  max-width: 576px;
+  color: #ffffffe6;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.625;
+}
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.track {
+  display: flex;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.slide img {
+  object-fit: cover;
+  object-position: 63% 60%;
+}
+.slide:nth-child(2) img {
+  object-position: 42% 60%;
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+.dots,
+.play {
+  position: absolute;
+  bottom: var(--bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dots {
+  left: var(--edge);
+}
+.dots button,
+.play {
+  width: 20px;
+  height: 40px;
+}
+.dots button::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.dots [aria-current]::before {
+  background: white;
+}
+.play {
+  right: var(--edge);
+  width: 40px;
+}
+.play svg,
+.dots button::before {
+  stroke-width: 1.5;
+  filter: drop-shadow(0 3px 3px #0003);
+}
+@media (width < 356px) {
+  .header {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .header > div {
+    gap: 0;
+  }
+}
+@media (min-width: 640px) {
+  .hero {
+    --edge: 24px;
+    --bottom: 32px;
+  }
+  .header {
+    padding-inline: var(--edge);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .header > div {
+    gap: 12px;
+  }
+  .header > div:first-child {
+    gap: 16px;
+  }
+  .header > div > a:not(:global(.logo), .account) {
+    padding: 6px 12px;
+  }
+  .copy h1 {
+    font-size: 48px;
+  }
+  .copy p {
+    font-size: 18px;
+  }
+  .track .slide img {
+    object-position: 50% 60%;
+  }
+  .slide::after {
+    background:
+      linear-gradient(to right, rgb(0 0 0 / 70%), rgb(0 0 0 / 35%), transparent), rgb(0 0 0 / 15%);
+  }
+}
+@media (min-width: 1024px) {
+  .copy {
+    padding-inline: 32px;
+  }
+  .copy h1 {
+    font-size: 60px;
+  }
+}

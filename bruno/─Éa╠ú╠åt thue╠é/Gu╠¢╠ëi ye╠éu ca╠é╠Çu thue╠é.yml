@@ -1,0 +1,36 @@
+info:
+  name: Gửi yêu cầu thuê
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/bookings"
+  body:
+    type: json
+    data: |-
+      {
+        "carId": {{carId}},
+        "pickupAt": "{{pickupDate}}T09:00",
+        "returnAt": "{{returnDate}}T11:00",
+        "note": "Tôi sẽ nhận xe tại địa điểm của chủ xe."
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const day = 24 * 60 * 60 * 1000;
+        const now = Date.now();
+        bru.setVar("pickupDate", new Date(now + 2 * day).toISOString().slice(0, 10));
+        bru.setVar("returnDate", new Date(now + 3 * day).toISOString().slice(0, 10));
+    - type: after-response
+      code: |-
+        if (res.status === 201) {
+          bru.setVar("bookingId", String(res.body.id));
+        }
+
+docs:
+  type: text/markdown
+  content: |-
+    Đăng nhập bằng tài khoản chủ xe và **Tạo xe** để điền `carId`. Dùng tài khoản admin duyệt xe trong **Trang quản trị → Xe cho thuê**. Sau đó **Đăng nhập người thuê** rồi gửi request này. Khoảng thuê mẫu là 26 giờ theo giờ Việt Nam, tương ứng với 2 ngày tính tiền.

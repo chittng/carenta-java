@@ -1,0 +1,13 @@
+info:
+  name: Yêu cầu nhận được
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/bookings/received"
+
+docs:
+  type: text/markdown
+  content: |-
+    Sau khi Lan gửi yêu cầu thuê, chạy **Đăng nhập lại chủ xe** rồi gửi request này. Minh sẽ thấy đơn của Lan cho xe của mình. Đơn có ID lớn nhất đứng đầu danh sách.

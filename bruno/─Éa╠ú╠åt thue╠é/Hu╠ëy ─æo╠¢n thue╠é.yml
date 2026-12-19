@@ -1,0 +1,13 @@
+info:
+  name: Hủy đơn thuê
+  type: http
+  seq: 10
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/bookings/{{bookingId}}/cancel"
+
+docs:
+  type: text/markdown
+  content: |-
+    Đăng nhập bằng người thuê rồi chạy **Tạo đơn để thử hủy**. Request này dùng `bookingId` của đơn vừa gửi. Khi hủy thành công, mở **Đơn thuê của tôi** để thấy đơn có trạng thái `CANCELLED`.

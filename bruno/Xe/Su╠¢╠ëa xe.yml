@@ -1,0 +1,21 @@
+info:
+  name: Sửa xe
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/cars/{{carId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "brand": "Honda",
+        "model": "City",
+        "pricePerDay": 820000
+      }
+
+docs:
+  type: text/markdown
+  content: |-
+    Chạy **Đăng nhập → Tạo xe → Sửa xe**. Request **Tạo xe** điền ID vừa tạo vào `carId`. Sau khi sửa, gửi **Xem xe theo ID** để đọc lại giá mới. Nếu tin đang công khai, admin cần duyệt lại sau khi sửa.

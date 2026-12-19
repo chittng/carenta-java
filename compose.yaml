@@ -1,0 +1,68 @@
+name: carenta-java
+
+services:
+  test:
+    image: maven:3.9-eclipse-temurin-21
+    profiles: ["test"]
+    working_dir: /app
+    command: ["mvn", "-B", "-ntp", "clean", "verify"]
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    volumes:
+      - ./backend:/app
+      - maven_cache:/root/.m2/repository
+      - sonar_cache:/root/.sonar
+
+  sonarqube:
+    image: sonarqube:community
+    profiles: ["sonar"]
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: carenta
+      MYSQL_USER: carenta
+      MYSQL_PASSWORD: ${CARENTA_DB_PASSWORD:-carenta_dev}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  backend:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /app
+    command: ["mvn", "--batch-mode", "--no-transfer-progress", "spring-boot:run"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_SQL_INIT_MODE: ${SPRING_SQL_INIT_MODE:-always}
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/carenta
+      SPRING_DATASOURCE_USERNAME: carenta
+      SPRING_DATASOURCE_PASSWORD: ${CARENTA_DB_PASSWORD:-carenta_dev}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - ./backend/pom.xml:/app/pom.xml:ro
+      - ./backend/src:/app/src:ro
+      - maven_cache:/root/.m2/repository
+
+volumes:
+  mysql_data:
+  maven_cache:
+  sonar_data:
+  sonar_extensions:
+  sonar_cache:

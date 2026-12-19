@@ -1,0 +1,17 @@
+info:
+  name: Hiện lại xe
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/cars/{{carId}}/visibility"
+  body:
+    type: json
+    data: |-
+      { "listed": true }
+
+docs:
+  type: text/markdown
+  content: |-
+    Đăng nhập bằng tài khoản chủ xe. Nếu xe đang chờ duyệt hoặc bị admin ẩn, API trả `409`. Cần admin duyệt xe trước khi bật lại tin.

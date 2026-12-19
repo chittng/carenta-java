@@ -1,0 +1,28 @@
+info:
+  name: Tạo đơn để thử hủy
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/bookings"
+  body:
+    type: json
+    data: |-
+      {
+        "carId": {{carId}},
+        "pickupAt": "{{cancelDemoDate}}T09:00",
+        "returnAt": "{{cancelDemoDate}}T18:00"
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const nextWeek = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        bru.setVar("cancelDemoDate", nextWeek.toISOString().slice(0, 10));
+    - type: after-response
+      code: |-
+        if (res.status === 201) {
+          bru.setVar("bookingId", String(res.body.id));
+        }

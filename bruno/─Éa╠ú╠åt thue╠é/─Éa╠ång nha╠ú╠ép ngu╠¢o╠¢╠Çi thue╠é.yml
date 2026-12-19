@@ -1,0 +1,15 @@
+info:
+  name: Đăng nhập người thuê
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{renterEmail}}",
+        "password": "{{demoPassword}}"
+      }

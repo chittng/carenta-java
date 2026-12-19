@@ -1,0 +1,4 @@
+/.context/
+/backend/target/
+/.env
+.DS_Store

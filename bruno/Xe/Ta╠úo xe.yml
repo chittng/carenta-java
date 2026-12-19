@@ -1,0 +1,29 @@
+info:
+  name: Tạo xe
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/cars"
+  body:
+    type: json
+    data: |-
+      {
+        "brand": "Honda",
+        "model": "City",
+        "pricePerDay": 750000
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) {
+          bru.setVar("carId", String(res.body.id));
+        }
+
+docs:
+  type: text/markdown
+  content: |-
+    Chạy **Tài khoản → Đăng nhập** trước khi gửi. So sánh `ownerId` trong kết quả với `id` của **Tài khoản hiện tại** để kiểm tra xe thuộc về ai. Xe mới có trạng thái `PENDING`. Vào **Trang quản trị → Xe cho thuê** và duyệt xe để người khác có thể đặt.

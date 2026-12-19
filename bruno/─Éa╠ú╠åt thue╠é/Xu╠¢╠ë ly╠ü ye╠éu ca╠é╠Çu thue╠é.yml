@@ -1,0 +1,19 @@
+info:
+  name: Xử lý yêu cầu thuê
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/bookings/{{bookingId}}/status"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "APPROVED"
+      }
+
+docs:
+  type: text/markdown
+  content: |-
+    **Gửi yêu cầu thuê** lưu ID đơn vừa tạo vào `bookingId`. Chạy **Đăng nhập lại chủ xe** trước khi xử lý đơn. Giữ `APPROVED` để duyệt hoặc đổi thành `REJECTED` để từ chối. Gửi **Yêu cầu nhận được** để xem trạng thái vừa lưu.

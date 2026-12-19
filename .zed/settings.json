@@ -1,0 +1,36 @@
+{
+  "lsp": {
+    "jdtls": {
+      "settings": {
+        "java_home": "/opt/jdtls-jdk"
+      },
+      "initialization_options": {
+        "settings": {
+          "java": {
+            "import": {
+              "exclusions": [
+                "**/.context/**",
+                "**/node_modules/**",
+                "**/.metadata/**",
+                "**/archetype-resources/**",
+                "**/META-INF/maven/**"
+              ]
+            },
+            "configuration": {
+              "runtimes": [
+                { "name": "JavaSE-21", "path": "/opt/java/openjdk", "default": true }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "lint": {
+          "suggestCanonicalClasses": "ignore"
+        }
+      }
+    }
+  }
+}

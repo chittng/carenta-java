@@ -1,0 +1,8 @@
+{
+  "name": "Carenta",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
+  "customizations": {
+    "zed": { "extensions": ["java"] }
+  }
+}

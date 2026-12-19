@@ -1,0 +1,12 @@
+info:
+  name: Ẩn xe
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/cars/{{carId}}/visibility"
+  body:
+    type: json
+    data: |-
+      { "listed": false }

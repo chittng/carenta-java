@@ -1,0 +1,896 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  width: 52%;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  background: var(--panel);
+  gap: 0.88rem;
+  padding: 0.84rem 1.08rem;
+  border-radius: var(--radius);
+  font-size: 0.97em;
+}
+.stat i {
+  background: var(--soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 100%;
+  width: 3.1rem;
+  height: 3.1rem;
+}
+.stat div > span {
+  color: var(--muted);
+  font-size: 0.96em;
+}
+.stat strong {
+  font-size: 1.32em;
+  display: block;
+  margin-top: 0.24em;
+  font-weight: 730;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: 22.3% minmax(0, 1fr) 27.4%;
+  gap: var(--gap);
+  align-items: start;
+}
+.catalog.wide {
+  grid-template-columns: 22.3% minmax(0, 1fr);
+}
+.results {
+  min-width: 0;
+}
+.rail {
+  position: sticky;
+  top: 14px;
+  min-width: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.wide .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 1000px) {
+  /* The pager occupies its own row below the three equally tall panels. */
+  .catalog:not(.wide) {
+    align-items: stretch;
+    row-gap: 0;
+  }
+  .catalog:not(.wide) .rail {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-row: 1;
+  }
+  .catalog:not(.wide) .right {
+    grid-column: 3;
+  }
+  .catalog:not(.wide) .results {
+    display: contents;
+  }
+  .catalog:not(.wide) .cards {
+    grid-column: 2;
+    grid-row: 1;
+    grid-auto-rows: 1fr;
+    min-width: 0;
+  }
+  .catalog:not(.wide) .cards:not(:has(.card:nth-child(3))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog:not(.wide) .card .photo:not(.custom) {
+    /* Leave room for each model's image scale even with a single tall row. */
+    max-width: calc(92% / var(--size, 1));
+    align-self: center;
+  }
+  .catalog:not(.wide) .results-foot {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .wide .results:has(.card:nth-child(4)) {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .wide .cards {
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+  .wide .cards:has(.card:nth-child(4)) .photo:not(.custom) {
+    transform: scale(0.82);
+  }
+  .wide .card .ferrari488gtb {
+    --size: 1.1;
+  }
+}
+.card {
+  padding: var(--pad);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(185px, 16.75vw, 286px);
+  background: var(--panel);
+  isolation: isolate;
+}
+.card:hover {
+  background: #f8fbff;
+}
+.card.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.card h3 {
+  font-size: 1.16rem;
+  padding-right: 2rem;
+  font-weight: 720;
+}
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.rating svg {
+  color: #ffb224;
+  stroke-width: 1.4;
+}
+.rating b {
+  color: var(--ink);
+}
+.open-card {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+.like {
+  width: 36px;
+  height: 36px;
+  border-radius: 100%;
+}
+.card .like {
+  position: absolute;
+  right: calc(var(--pad) - 7px);
+  top: calc(var(--pad) - 5px);
+  z-index: 2;
+}
+.like[aria-pressed="true"],
+.like:hover {
+  color: var(--accent);
+}
+.card footer {
+  font-size: 0.87em;
+  display: flex;
+  gap: 0.68em;
+  align-items: center;
+  color: var(--secondary);
+  margin-top: 0.4em;
+  flex-wrap: wrap;
+}
+.card footer span:not(.price) {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.card footer svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.price {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 0.95em;
+}
+.price b {
+  font-size: 1.28em;
+  letter-spacing: -0.035em;
+  color: var(--accent-strong);
+}
+.photo,
+.no-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.photo img {
+  object-fit: contain;
+  transform: scale(var(--size, 1));
+  transition: scale 0.22s ease-out;
+}
+.photo:not(.custom) {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.photo.custom {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.photo.custom img {
+  object-fit: cover;
+}
+.no-photo {
+  color: #94a9c6;
+}
+.card > .photo,
+.card > .no-photo {
+  flex: 1;
+  height: auto;
+  min-height: 6.9vw;
+  margin: 0.17em 0;
+}
+.card > .custom {
+  margin: 0.65em 0;
+}
+.ferrari488gtb {
+  --size: 1.16;
+}
+.lamborghinihuracan img,
+.landroverdefender img,
+.hondacity img,
+.toyotavios img,
+.nissangtr img,
+.vinfastvf6 img,
+.vinfastvf8 img,
+.hondacrv img,
+.toyotarush img,
+.mgzs img,
+.daihatsuterios img {
+  transform: scaleX(-1) scale(var(--size, 1));
+}
+.landroverdefender {
+  --size: 1.08;
+}
+.bmwx5 {
+  --size: 1.36;
+}
+.rangeroverevoque {
+  --size: 1.13;
+}
+.porsche718cayman {
+  --size: 1.1;
+}
+.filters {
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 1.12em;
+  min-height: calc(clamp(185px, 16.75vw, 286px) * 3 + 2 * var(--gap));
+  justify-content: space-between;
+}
+.filters h2 {
+  font-size: 1.42em;
+}
+.filters h3 {
+  margin-bottom: 0.75em;
+  font-size: 1.04em;
+}
+.filters section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+.segments {
+  display: flex;
+  gap: 3px;
+  justify-content: space-between;
+}
+.segments button {
+  flex: 1;
+  border-radius: 9px;
+  min-height: 2.65em;
+  font-size: 0.96em;
+}
+.segments button:first-child {
+  flex: 1.55;
+}
+.segments button:hover,
+.checks label:hover {
+  color: var(--accent-strong);
+  background: var(--soft);
+}
+.segments button[aria-pressed="true"] {
+  color: white;
+}
+.range-text {
+  font-size: 0.96em;
+  color: var(--secondary);
+}
+.filters input[type="range"] {
+  appearance: none;
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: 0;
+  background: linear-gradient(
+      to right,
+      var(--accent) var(--progress),
+      var(--border) var(--progress)
+    )
+    no-repeat center/100% 5px;
+  height: 20px;
+  cursor: pointer;
+  margin: 6px 0 0;
+  accent-color: var(--accent);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em 0.5em;
+}
+.checks label {
+  display: flex;
+  gap: 0.58em;
+  align-items: center;
+  font-size: 0.96em;
+  font-weight: 500;
+  color: var(--secondary);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.makes label {
+  gap: 0.4em;
+}
+.makes img {
+  object-fit: contain;
+  width: 1.9em;
+  height: 1.42em;
+  mix-blend-mode: multiply;
+}
+.more {
+  margin-top: 0.88em;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  gap: 7px;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+.more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.preview {
+  position: relative;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 1.04rem;
+  justify-content: space-between;
+  min-height: calc(clamp(185px, 16.75vw, 286px) * 3 + 2 * var(--gap));
+  background: var(--panel);
+}
+.preview-top {
+  position: relative;
+  z-index: 1;
+}
+.preview-top .round {
+  background: white;
+  --top: clamp(34px, 3.15vw, 48px);
+}
+.preview-shot {
+  display: block;
+  height: clamp(102px, 9.8vw, 167px);
+  margin: 0.1em 0;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.summary h2 {
+  font-size: 1.27em;
+}
+.summary .row {
+  margin-top: 0.5rem;
+}
+.summary .rating {
+  margin: 0;
+}
+.summary .price b {
+  font-size: 1.53em;
+}
+.type {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+  padding-right: 1em;
+  font-size: 0.92em;
+}
+.type:before {
+  content: "";
+  border-radius: 50%;
+  height: 5px;
+  width: 5px;
+  background: var(--muted);
+}
+.area {
+  display: grid;
+  gap: 0.72rem;
+}
+.map {
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  min-height: clamp(104px, 12.6vw, 210px);
+  background: #e5edf7;
+  border: 2px solid white;
+  border-radius: var(--radius);
+  padding: 0.8em;
+}
+.map span {
+  padding: 0.55em 0.85em;
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  background: #fff;
+  border-radius: 30px;
+  font-size: 0.88em;
+  box-shadow: 0 2px 10px #2221;
+  font-weight: 650;
+}
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+.specs div {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 0.58em 0.76em;
+}
+.specs span {
+  font-size: 0.88em;
+  color: var(--muted);
+  display: flex;
+  gap: 0.42em;
+  align-items: center;
+}
+.specs strong {
+  margin-top: 0.28em;
+  display: block;
+  font-weight: 660;
+  font-size: 1.06em;
+}
+.preview .pair {
+  gap: 0.5rem;
+}
+.preview .pair > * {
+  padding: 0.8em 0.4em;
+}
+.results-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.pages {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pages .round {
+  --top: 32px;
+}
+.filterbar {
+  display: flex;
+  gap: 0.6em;
+  flex-wrap: wrap;
+}
+.filterbar .soft {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.filterbar .mobile-filter,
+.filterbar .sort {
+  display: none;
+}
+.modal-in .preview,
+.modal-in .filters {
+  background: none;
+  min-height: 0;
+  padding: 0;
+}
+.modal-in .preview .preview-top {
+  position: absolute;
+  top: 2px;
+  right: 0;
+}
+.modal-in .preview-top .round {
+  display: none;
+}
+.modal-in .preview-shot {
+  height: 155px;
+  margin-top: 25px;
+}
+.modal-in .filters h2 {
+  display: none;
+}
+.modal-in .filters > .between {
+  justify-content: flex-end;
+}
+.sticky-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .card footer {
+    font-size: 0.82em;
+    gap: 0.45em;
+  }
+  .filters {
+    gap: 0.9em;
+  }
+  .makes label {
+    gap: 0.32em;
+  }
+  .card {
+    padding: 12px;
+  }
+  .preview {
+    gap: 0.84em;
+  }
+  .preview .price b {
+    font-size: 1.3em;
+  }
+  .preview .map {
+    min-height: 11vw;
+  }
+  .preview .specs div {
+    padding: 0.52em 0.6em;
+  }
+}
+@media (max-width: 999px) {
+  .stats {
+    width: 56%;
+  }
+  .stat {
+    padding: 10px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .stat i {
+    width: 32px;
+    height: 32px;
+  }
+  .catalog,
+  .catalog.wide {
+    grid-template-columns: minmax(222px, 28%) minmax(0, 1fr);
+  }
+  .wide .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .right {
+    display: none;
+  }
+  .card {
+    min-height: 220px;
+    padding: 13px;
+  }
+  .filters {
+    min-height: 0;
+    font-size: 13px;
+  }
+  .card footer {
+    font-size: 11px;
+  }
+  .card .photo {
+    min-height: 100px;
+  }
+  .heading p {
+    font-size: 1em;
+  }
+  .summary .price b {
+    font-size: 1.35em;
+  }
+}
+@media (max-width: 870px) {
+  .stats {
+    width: 100%;
+  }
+  .stat {
+    padding: 11px;
+    gap: 10px;
+  }
+  .stat i {
+    width: 36px;
+    height: 36px;
+  }
+  .catalog,
+  .catalog.wide {
+    display: block;
+  }
+  .rail,
+  .results-foot > .text {
+    display: none;
+  }
+  .results-foot {
+    justify-content: center;
+  }
+  .filterbar .mobile-filter,
+  .filterbar .sort {
+    display: flex;
+  }
+  .filterbar .sort {
+    margin-left: auto;
+  }
+  .card {
+    padding: var(--pad);
+    min-height: 29vw;
+  }
+  .card footer {
+    font-size: 0.91em;
+  }
+  .card .photo {
+    min-height: 15vw;
+  }
+}
+@media (max-width: 660px) {
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 9px 10px;
+    position: relative;
+    font-size: 11px;
+  }
+  .stat strong {
+    font-size: 16px;
+  }
+  .stat i {
+    position: absolute;
+    bottom: 10px;
+    right: 7px;
+    height: auto;
+    width: auto;
+    background: none;
+    color: var(--accent);
+  }
+  .stat svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .filterbar .soft {
+    font-size: 13px;
+    padding: 0.8em 1em;
+  }
+  .card footer {
+    font-size: 11px;
+  }
+}
+@media (max-width: 540px) {
+  .cards,
+  .wide .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .card {
+    min-height: 228px;
+  }
+  .card > .photo {
+    min-height: 31vw;
+  }
+  .card footer {
+    font-size: 12px;
+  }
+  .card h3 {
+    font-size: 17px;
+  }
+  .heading p {
+    font-size: 13px;
+  }
+  .modal-in .preview-shot {
+    height: 32vw;
+  }
+  .modal-in .map {
+    min-height: 132px;
+  }
+}
+@media (max-width: 369px) {
+  .stat {
+    font-size: 10px;
+    padding: 9px 6px;
+  }
+  .stat i {
+    display: none;
+  }
+  .card footer {
+    font-size: 10px;
+  }
+  .checks {
+    font-size: 12px;
+  }
+}
+
+.card,
+.preview-shot,
+.vehicle-art,
+.hero-art {
+  overflow: clip;
+}
+.preview-shot {
+  margin-inline: calc(-1 * var(--pad));
+  padding-inline: var(--pad);
+}
+.preview-shot .photo.ferrari488gtb {
+  scale: 1.12;
+}
+.card:has(.open-card:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+@media (min-width: 1000px) and (max-width: 1150px) {
+  .filters {
+    gap: 0.7em;
+  }
+  .checks {
+    gap: 0.63em 0.3em;
+  }
+  .filters section + section {
+    padding-top: 0.74em;
+  }
+  .filters h3 {
+    margin-bottom: 0.58em;
+  }
+}
+@media (min-width: 1151px) and (min-aspect-ratio: 3/2) {
+  :root {
+    --unit: clamp(12px, 0.965vw, 16px);
+    --pad: clamp(12px, 1vw, 18px);
+    --top: clamp(40px, 3.1vw, 50px);
+  }
+  .app {
+    padding-top: 1.3vw;
+  }
+  .heading {
+    margin: 2.15vw 0 1.5vw;
+  }
+  .card {
+    min-height: clamp(186px, 14.55vw, 256px);
+  }
+  .preview,
+  .filters {
+    min-height: calc(clamp(186px, 14.55vw, 256px) * 3 + 2 * var(--gap));
+    gap: 0.65em;
+  }
+  .preview-shot {
+    height: min(9.35vw, 160px);
+  }
+  .map {
+    min-height: min(8.4vw, 144px);
+  }
+  .filters h3 {
+    margin-bottom: 0.55em;
+  }
+  .checks {
+    gap: 0.54em 0.5em;
+  }
+  .filters section + section {
+    padding-top: 0.72em;
+  }
+  .summary {
+    padding-bottom: 0.65em;
+  }
+  .specs div {
+    padding: 0.45em 0.7em;
+  }
+}
+
+.segments {
+  flex-wrap: wrap;
+}
+.segments button {
+  min-width: 2.1em;
+}
+.segments button:first-child {
+  min-width: 4.4em;
+}
+@media (min-width: 1151px) and (min-aspect-ratio: 3/2) {
+  .card .ferrari488gtb {
+    --size: 1.29;
+  }
+  .card .lamborghinihuracan {
+    --size: 1.06;
+  }
+  .card .bmwx5 {
+    --size: 1.45;
+  }
+  .card .porsche718cayman {
+    --size: 1.17;
+  }
+  .card .rangeroverevoque {
+    --size: 1.18;
+  }
+}
+@media (min-width: 1151px) and (min-aspect-ratio: 17/10) {
+  .app {
+    padding-top: 1.05vw;
+  }
+  .heading {
+    margin: 1.56vw 0 1.04vw;
+  }
+  .catalog .filters,
+  .catalog .preview,
+  .catalog .card {
+    padding-block: 0.91vw;
+  }
+}
+
+.car-keyword {
+  position: relative;
+  color: var(--muted);
+}
+.car-keyword > svg {
+  position: absolute;
+  left: 0.9em;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.car-keyword input {
+  padding: 0.68em 0.6em 0.68em 2.7em;
+  border-radius: 10px;
+  border-color: var(--line);
+  color: var(--ink);
+}
+@media (min-width: 871px) {
+  .rail .car-keyword input {
+    font-size: 0.95em;
+  }
+  .rail .filters:has(.car-keyword) {
+    gap: 0.7em;
+  }
+}
+
+@media (max-width: 870px) {
+  .filterbar {
+    row-gap: 0.55em;
+    margin-bottom: 1rem;
+  }
+  .filterbar .soft {
+    margin: 0;
+  }
+  .filterbar .sort {
+    order: -1;
+    margin-left: auto;
+  }
+  .filterbar .mobile-filter {
+    order: -1;
+  }
+}
+@media (max-width: 540px) {
+  .filterbar .period-chip {
+    font-size: clamp(11px, 3.2vw, 13px);
+    padding-inline: 0.75em;
+    width: 100%;
+    justify-content: space-between;
+  }
+}

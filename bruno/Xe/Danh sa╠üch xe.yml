@@ -1,0 +1,8 @@
+info:
+  name: Danh sách xe
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/cars"
